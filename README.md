@@ -7,6 +7,12 @@
 **Date:** 2 November 2026
 **Status:** Reproducible synthetic baseline
 
+> **Real-model follow-up.** The same question, after a timeout whose outcome is unknown, is tested with five local
+> LLMs (qwen2.5, llama3.1/3.2, mistral) in
+> [ambiguous-tool-outcome-recovery](https://github.com/MHKhan50/ambiguous-tool-outcome-recovery). The main result:
+> without help, models retry like a blind retry policy. A status tool alone does not stop duplicates, because models
+> often do not call it, while an idempotency key does.
+
 ## Research question
 When a tool call commits a side effect but its response is lost or reports a transient failure, how do retry policies affect task completion, duplicate side effects, request amplification and latency?
 
