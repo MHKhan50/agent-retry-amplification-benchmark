@@ -2,10 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228328.svg)](https://doi.org/10.5281/zenodo.24228328)
 
-**Version:** 0.1.0
+**Version:** 0.1.1
 **Author:** Muzammal Hussain
 **Date:** 2 November 2026
-**Status:** Reproducible synthetic baseline
+**Status:** Complete. Simulator baseline (this repository); real-model follow-up in a separate repository (below)
 
 > **Real-model follow-up.** The same question, after a timeout whose outcome is unknown, is tested with five local
 > LLMs (qwen2.5, llama3.1/3.2, mistral) in
@@ -34,6 +34,26 @@ Default run: 6,000 synthetic scenarios across five seeds and 24,000 policy evalu
 
 ## Metrics
 Task success rate, mean attempts, mean retry amplification, duplicate-side-effect episode rate, mean duplicate side effects, and mean latency steps.
+
+## Results (simulator, 6,000 scenarios × 5 seeds, 24,000 policy evaluations)
+
+| Policy | Task success | Mean attempts | Episodes with a duplicate side effect | Mean duplicates | Mean latency (steps) |
+|---|---|---|---|---|---|
+| `no_retry` | 29.1% | 1.00 | 0.0% | 0.00 | 2.0 |
+| `naive_retry` | 94.3% | 2.62 | 30.3% | 0.68 | 6.9 |
+| `bounded_backoff` | 71.4% | 2.18 | 30.3% | 0.50 | 6.0 |
+| `idempotency_key` | 94.3% | 2.62 | 0.0% | 0.00 | 9.3 |
+
+1. Retrying is needed: without it, only 29% of tasks succeed when tool calls fail transiently.
+2. Blind retries buy that success with duplicates: 30% of episodes repeat a side effect that had already happened.
+3. Backoff alone does not fix this. It cuts attempts and latency but leaves the same 30% of episodes with duplicates, and loses success (71%).
+4. An idempotency key keeps the full success rate with no duplicates, at the cost of longer waits in this simulator (9.3 steps).
+
+Full table: `outputs/policy_summary.csv`; every episode: `outputs/episode_results.csv`.
+
+## Articles
+- [Agent retry amplification: when a failed tool response repeats a successful side effect](https://masmatixinnovations.co.uk/insights/agent-retry-amplification-benchmark.html) (simulator)
+- [LLM agents after an ambiguous timeout](https://masmatixinnovations.co.uk/insights/llm-agents-retry-after-ambiguous-timeout.html) (real-model follow-up)
 
 ## Important interpretation boundary
 This is a deterministic, stylised simulator. It is not a test of deployed LLM agents, real payment APIs, production retry middleware, distributed databases, or actual external side effects. The idempotency policy assumes an ideal server-side deduplication contract; real systems must define key scope, retention, payload matching, concurrency behaviour and failure recovery. Results are not safety or reliability guarantees.
