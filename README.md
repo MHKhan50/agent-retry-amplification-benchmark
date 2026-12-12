@@ -44,6 +44,8 @@ Task success rate, mean attempts, mean retry amplification, duplicate-side-effec
 | `bounded_backoff` | 71.4% | 2.18 | 30.3% | 0.50 | 6.0 |
 | `idempotency_key` | 94.3% | 2.62 | 0.0% | 0.00 | 9.3 |
 
+![Task success and duplicate side effects by retry policy](figures/retry_tradeoff.png)
+
 1. Retrying is needed: without it, only 29% of tasks succeed when tool calls fail transiently.
 2. Blind retries buy that success with duplicates: 30% of episodes repeat a side effect that had already happened.
 3. Backoff alone does not fix this. It cuts attempts and latency but leaves the same 30% of episodes with duplicates, and loses success (71%).
