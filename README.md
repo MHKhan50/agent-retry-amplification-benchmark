@@ -59,3 +59,9 @@ Full table: `outputs/policy_summary.csv`; every episode: `outputs/episode_result
 
 ## Important interpretation boundary
 This is a deterministic, stylised simulator. It is not a test of deployed LLM agents, real payment APIs, production retry middleware, distributed databases, or actual external side effects. The idempotency policy assumes an ideal server-side deduplication contract; real systems must define key scope, retention, payload matching, concurrency behaviour and failure recovery. Results are not safety or reliability guarantees.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
