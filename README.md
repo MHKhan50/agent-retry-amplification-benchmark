@@ -1,6 +1,7 @@
 # Agent Retry Amplification Benchmark (ARAM)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228328.svg)](https://doi.org/10.5281/zenodo.24228328)
+[![tests](https://github.com/MHKhan50/agent-retry-amplification-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/agent-retry-amplification-benchmark/actions/workflows/tests.yml)
 
 **Version:** 0.1.1
 **Author:** Muzammal Hussain
