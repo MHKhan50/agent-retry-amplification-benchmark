@@ -58,7 +58,7 @@ Full table: `outputs/policy_summary.csv`; every episode: `outputs/episode_result
 - [Agent retry amplification: when a failed tool response repeats a successful side effect](https://masmatixinnovations.co.uk/insights/agent-retry-amplification-benchmark.html) (simulator)
 - [LLM agents after an ambiguous timeout](https://masmatixinnovations.co.uk/insights/llm-agents-retry-after-ambiguous-timeout.html) (real-model follow-up)
 
-## Important interpretation boundary
+## Limitations
 This is a deterministic, stylised simulator. It is not a test of deployed LLM agents, real payment APIs, production retry middleware, distributed databases, or actual external side effects. The idempotency policy assumes an ideal server-side deduplication contract; real systems must define key scope, retention, payload matching, concurrency behaviour and failure recovery. Results are not safety or reliability guarantees.
 
 ## Authors
