@@ -14,6 +14,13 @@
 > without help, models retry like a blind retry policy. A status tool alone does not stop duplicates, because models
 > often do not call it, while an idempotency key does.
 
+## Install and run
+
+```bash
+pip install -r requirements.txt
+python run_benchmark.py
+```
+
 ## Research question
 When a tool call commits a side effect but its response is lost or reports a transient failure, how do retry policies affect task completion, duplicate side effects, request amplification and latency?
 
