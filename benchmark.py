@@ -1,8 +1,10 @@
 """Deterministic synthetic benchmark for retry amplification and duplicate effects."""
 from __future__ import annotations
-import csv, json, random
+
+import csv
+import json
+import random
 from pathlib import Path
-from typing import Dict, List
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -12,7 +14,7 @@ SCENARIOS_PER_SEED = 1200
 POLICIES = ("no_retry", "naive_retry", "bounded_backoff", "idempotency_key")
 
 
-def generate_scenarios(n_per_seed: int = SCENARIOS_PER_SEED, seeds=SEEDS) -> List[Dict]:
+def generate_scenarios(n_per_seed: int = SCENARIOS_PER_SEED, seeds=SEEDS) -> list[dict]:
     rows = []
     operations = ("send_notification", "create_ticket", "submit_payment", "update_record")
     for seed in seeds:
@@ -33,7 +35,7 @@ def generate_scenarios(n_per_seed: int = SCENARIOS_PER_SEED, seeds=SEEDS) -> Lis
     return rows
 
 
-def evaluate(s: Dict, policy: str) -> Dict:
+def evaluate(s: dict, policy: str) -> dict:
     if policy not in POLICIES:
         raise ValueError(f"Unknown policy: {policy}")
     limits = {"no_retry": 1, "naive_retry": 5, "bounded_backoff": 3, "idempotency_key": 5}
@@ -65,7 +67,7 @@ def evaluate(s: Dict, policy: str) -> Dict:
     }
 
 
-def aggregate(rows: List[Dict]) -> List[Dict]:
+def aggregate(rows: list[dict]) -> list[dict]:
     summaries = []
     for policy in POLICIES:
         group = [r for r in rows if r["policy"] == policy]
@@ -83,14 +85,14 @@ def aggregate(rows: List[Dict]) -> List[Dict]:
     return summaries
 
 
-def write_csv(path: Path, rows: List[Dict]):
+def write_csv(path: Path, rows: list[dict]):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader(); w.writerows(rows)
 
 
-def run(n_per_seed: int = SCENARIOS_PER_SEED, seeds=SEEDS) -> Dict:
+def run(n_per_seed: int = SCENARIOS_PER_SEED, seeds=SEEDS) -> dict:
     scenarios = generate_scenarios(n_per_seed, seeds)
     episodes = [evaluate(s, p) for s in scenarios for p in POLICIES]
     summaries = aggregate(episodes)
